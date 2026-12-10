@@ -1,7 +1,7 @@
 # Codex Workspace Rules
 
 ## Stack & Language Conventions
-- `web/`: **React + Vite using plain JavaScript (`.js` / `.jsx`)**—never generate TypeScript (`.ts` / `.tsx`) files, interfaces, or type annotations.
+- `web/`: **React + Vite using plain JavaScript (`.js` / `.jsx`)**. Never generate TypeScript (`.ts` / `.tsx`) files, interfaces, or type annotations.
 - `api/`: **Python + FastAPI + SQLAlchemy + Alembic** running on PostgreSQL.
 
 ## Context & File Reading
