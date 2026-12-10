@@ -6,7 +6,7 @@ coverage/
 package-lock.json
 yarn.lock
 pnpm-lock.yaml
-*.tsbuildinfo
+.eslintcache
 
 # Backend (Python / FastAPI)
 __pycache__/
@@ -20,6 +20,11 @@ env/
 .ruff_cache/
 *.egg-info/
 
+# Alembic Migration History (ignore old versions, keep config)
+alembic/versions/*.py
+api/alembic/versions/*.py
+!**/alembic/versions/.gitkeep
+
 # Docker & Database
 postgres_data/
 pgdata/
@@ -32,7 +37,3 @@ pgdata/
 .env
 .env.*
 !.env.example
-
-# Alembic Migration History (ignore old versions, keep config)
-alembic/versions/*.py
-!alembic/versions/.gitkeep
