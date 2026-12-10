@@ -1,4 +1,15 @@
-# Codex Instructions
-- Do not scan the entire repository. Only read files explicitly mentioned or directly imported.
-- When running tests or builds, pipe output to `tail -n 30` or run targeted single-file tests instead of the full suite.
-- Ask before making multi-file refactors.
+# Codex Workspace Rules
+
+## Context & File Reading
+- Never scan the full repository. Only inspect files explicitly named or directly imported by the target component/endpoint.
+- Treat `web/` (React/Vite) and `api/` (FastAPI) as separate boundaries unless a task explicitly spans an API contract.
+
+## Terminal & Docker Execution
+- Never run `docker compose up --build` without `--no-deps` for a single service, and never stream continuous container logs (`docker compose logs -f`).
+- Always cap command output to prevent token bloat: append `| tail -n 30` to test runners (`pytest`, `vitest`) and Docker log checks (`docker compose logs --tail=30 <service>`).
+- Run targeted tests (e.g., `pytest tests/test_auth.py`) instead of the entire test suite.
+
+## Workflow for Features & Fixes
+- For multi-file feature requests, list the exact files you plan to create or modify in 3–5 bullet points and wait for confirmation before writing code.
+- Keep diffs concise; do not rewrite untouched sections of a file.
+
