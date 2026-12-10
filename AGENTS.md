@@ -1,8 +1,17 @@
 # Codex Workspace Rules
 
+## Stack & Language Conventions
+- Frontend is **React + Vite using plain JavaScript (`.js` / `.jsx`)**—never generate TypeScript (`.ts` / `.tsx`) files, interfaces, or type annotations.
+- Backend is **Python + FastAPI + SQLAlchemy + Alembic** running on PostgreSQL.
+
 ## Context & File Reading
 - Never scan the full repository. Only inspect files explicitly named or directly imported by the target component/endpoint.
 - Treat `web/` (React/Vite) and `api/` (FastAPI) as separate boundaries unless a task explicitly spans an API contract.
+
+## Database & Alembic Migrations
+- Determine the current database schema strictly from SQLAlchemy models (`models/`), never by reading `alembic/versions/`.
+- Never run `alembic upgrade head` or `alembic revision --autogenerate` unless explicitly asked in the prompt.
+- When generating a migration is requested, run `docker compose exec backend alembic revision --autogenerate -m "<short_slug>"` and inspect only the newly created file in `alembic/versions/` before applying it.
 
 ## Terminal & Docker Execution
 - Never run `docker compose up --build` without `--no-deps` for a single service, and never stream continuous container logs (`docker compose logs -f`).
@@ -12,8 +21,3 @@
 ## Workflow for Features & Fixes
 - For multi-file feature requests, list the exact files you plan to create or modify in 3–5 bullet points and wait for confirmation before writing code.
 - Keep diffs concise; do not rewrite untouched sections of a file.
-
-## Database & Alembic Migrations
-- Determine the current database schema strictly from SQLAlchemy models (`models/`), never by reading `alembic/versions/`.
-- Never run `alembic upgrade head` or `alembic revision --autogenerate` unless explicitly asked in the prompt.
-- When generating a migration is requested, run `docker compose exec backend alembic revision --autogenerate -m "<short_slug>"` and inspect only the newly created file in `alembic/versions/` before applying it.
