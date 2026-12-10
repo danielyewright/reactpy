@@ -19,12 +19,12 @@ On Windows PowerShell, use `Copy-Item .env.example .env`, `py -m venv .venv`, an
 
 The launcher applies migrations, then starts FastAPI with reload and Vite with hot updates. Open http://localhost:5173 and http://localhost:8000/api/docs. Ctrl+C/SIGTERM stops both server trees, waits up to ten seconds, then terminates remaining children. A server failure stops the other server.
 
-SQLite is the default and needs no separate installation: Python includes its driver. The first startup creates `api/starter.db`. Relative SQLite database paths always resolve inside `api/`, regardless of the launch directory.
+SQLite is the default and needs no separate installation: Python includes its driver. The first startup creates `api/reactpy.db`. Relative SQLite database paths always resolve inside `api/`, regardless of the launch directory.
 
 To use a local PostgreSQL installation, create a database and set this in `.env`:
 
 ```dotenv
-DATABASE_URL=postgresql+psycopg://starter:password@localhost:5432/starter
+DATABASE_URL=postgresql+psycopg://reactpy:password@localhost:5432/reactpy
 ```
 
 Run the same `python dev.py` command. The launcher leaves your local database server running when it exits. SQLite and PostgreSQL databases have separate data; changing the URL does not transfer records. Alembic uses SQLite batch migrations for schema changes, but review generated migrations and test PostgreSQL-specific behavior against PostgreSQL before deployment.
