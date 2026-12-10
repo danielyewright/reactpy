@@ -1,8 +1,8 @@
-name: fullstack-starter
+name: reactpy
 x-api: &api
   build: ./api
   environment:
-    APP_NAME: ${APP_NAME:-Fullstack Starter}
+    APP_NAME: ${APP_NAME:-ReactPy}
     ENVIRONMENT: production
     DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-starter}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-starter}
 services:
