@@ -81,7 +81,7 @@ alembic revision --autogenerate -m "add feature"
 alembic upgrade head
 ```
 
-Environment process variables override `.env`. Frontend secrets must never use `VITE_*`: those values are public build-time data. The sample uses relative `/api` URLs and needs no frontend environment variables. Authentication and authorization are intentionally left for the app's requirements; protect the sample CRUD before exposing private data.
+The API reads `APP_NAME`, `ENVIRONMENT`, and `DATABASE_URL` from the project-root `.env`; all three are required and have no hardcoded defaults. Development also requires `API_HOST`, `API_PORT`, `WEB_HOST`, and `WEB_PORT`; Compose requires `HTTP_PORT`. The browser title uses `APP_NAME` (at build time in production). Only this public name is passed to the frontend image build. Environment process variables override `.env`. Frontend secrets must never use `VITE_*`: those values are public build-time data. The sample uses relative `/api` URLs and needs no frontend environment variables. Authentication and authorization are intentionally left for the app's requirements; protect the sample CRUD before exposing private data.
 
 ## Verification
 

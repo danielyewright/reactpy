@@ -2,7 +2,7 @@ name: reactpy
 x-api: &api
   build: ./api
   environment:
-    APP_NAME: ${APP_NAME:-ReactPy}
+    APP_NAME: ${APP_NAME:?Set APP_NAME in root .env}
     ENVIRONMENT: production
     DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
 services:
@@ -39,9 +39,12 @@ services:
       retries: 5
     restart: unless-stopped
   web:
-    build: ./web
+    build:
+      context: ./web
+      args:
+        APP_NAME: ${APP_NAME:?Set APP_NAME in root .env}
     ports:
-      - "${HTTP_PORT:-8080}:80"
+      - "${HTTP_PORT:?Set HTTP_PORT in root .env}:80"
     depends_on:
       api:
         condition: service_healthy

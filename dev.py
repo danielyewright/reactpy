@@ -74,6 +74,10 @@ def main():
     if not (ROOT / '.env').exists():
         parser.error('Copy .env.example to .env first.')
     load_dotenv(ROOT / '.env')
+    required = ('API_HOST', 'API_PORT', 'WEB_HOST', 'WEB_PORT')
+    missing = [key for key in required if not os.environ.get(key)]
+    if missing:
+        parser.error(f"Missing required configuration in root .env: {', '.join(missing)}")
     npm = shutil.which('npm')
     if not npm or not (ROOT / 'web/node_modules').is_dir():
         parser.error('Install Node.js 24+ and run npm ci inside web first.')
@@ -86,8 +90,8 @@ def main():
         run_step([sys.executable, '-m', 'alembic', 'upgrade', 'head'], ROOT / 'api')
         if STOP:
             raise InterruptedError
-        spawn([sys.executable, '-m', 'uvicorn', 'main:app', '--reload', '--host', os.getenv('API_HOST', '127.0.0.1'),
-               '--port', os.getenv('API_PORT', '8000')], ROOT / 'api')
+        spawn([sys.executable, '-m', 'uvicorn', 'main:app', '--reload', '--host', os.environ['API_HOST'],
+               '--port', os.environ['API_PORT']], ROOT / 'api')
         spawn([npm, 'run', 'dev'], ROOT / 'web')
         print('Development servers launched. Press Ctrl+C to stop both.', flush=True)
         while not STOP:
