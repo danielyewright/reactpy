@@ -13,3 +13,7 @@
 - For multi-file feature requests, list the exact files you plan to create or modify in 3–5 bullet points and wait for confirmation before writing code.
 - Keep diffs concise; do not rewrite untouched sections of a file.
 
+## Database & Alembic Migrations
+- Determine the current database schema strictly from SQLAlchemy models (`models/`), never by reading `alembic/versions/`.
+- Never run `alembic upgrade head` or `alembic revision --autogenerate` unless explicitly asked in the prompt.
+- When generating a migration is requested, run `docker compose exec backend alembic revision --autogenerate -m "<short_slug>"` and inspect only the newly created file in `alembic/versions/` before applying it.
