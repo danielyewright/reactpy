@@ -1,4 +1,4 @@
-# Fullstack Starter
+# ReactPy
 
 FastAPI + PostgreSQL with React, Vite and Bootstrap. Python 3.11+ and Node.js 24+ are required for local development. Docker Engine with Compose v2 is required for containers.
 
